@@ -1,0 +1,11 @@
+{
+  "name": "border-launcher",
+  "productName": "Border Launcher",
+  "version": "0.2.2",
+  "description": "Launcher gier Border Studio",
+  "author": "Border Studio",
+  "main": "main.js",
+  "dependencies": {
+    "yauzl": "^3.4.0"
+  }
+}

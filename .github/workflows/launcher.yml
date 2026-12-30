@@ -1,0 +1,33 @@
+name: Launcher
+on:
+  push:
+    branches: [main, launcher]
+    paths: ['launcher/**', '.github/workflows/launcher.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: launcher-${{ github.ref }}
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    defaults: { run: { working-directory: launcher, shell: pwsh } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm ci --omit=dev
+        working-directory: launcher/app
+      - run: node pakuj.mjs
+      - name: Test na Windows
+        run: node test-windows.mjs
+      - name: Paczka ZIP
+        run: 7z a -tzip -mx=9 Border-Launcher.zip ./dist/BorderLauncher
+      - name: Dodaj do najnowszego wydania
+        if: github.ref == 'refs/heads/main'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          $tag = gh release view --json tagName -q .tagName
+          if (-not $tag) { throw 'Brak wydania' }
+          gh release upload $tag Border-Launcher.zip --clobber

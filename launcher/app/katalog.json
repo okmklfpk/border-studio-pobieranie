@@ -1,0 +1,67 @@
+{
+  "kanal": "",
+  "demo": "https://github.com/okmklfpk/border-studio-pobieranie/releases/latest/download/NaczelneDowodztwo-demo.zip",
+  "gry": [
+    {
+      "id": "naczelne-dowodztwo",
+      "tytul": "Naczelne Dowództwo",
+      "opis": "Realistyczny thriller polityczno-wojskowy o władzy nad armią skupionej w jednych rękach.",
+      "stan": "Wersja demonstracyjna",
+      "exe": "NaczelneDowodztwo.exe",
+      "folderDanych": "NaczelneDowodztwo",
+      "obraz": "img/border.jpg",
+      "sterowanie": [
+        [
+          "WASD",
+          "Ruch"
+        ],
+        [
+          "Lewy Shift",
+          "Szybszy krok"
+        ],
+        [
+          "Mysz",
+          "Rozglądanie się"
+        ],
+        [
+          "E",
+          "Użyj"
+        ],
+        [
+          "Spacja",
+          "Dalej"
+        ],
+        [
+          "1, 2, 3 lub mysz",
+          "Wybór odpowiedzi"
+        ],
+        [
+          "Esc",
+          "Pauza i ustawienia"
+        ]
+      ],
+      "wymagania": "Windows 10 lub 11 (64-bitowy) i karta graficzna z obsługą DirectX 12. Jeśli gra działa zbyt wolno, obniż w niej ogólną jakość grafiki.",
+      "uwagi": "Wydarzenia i postacie są fikcyjne. Głosy postaci wygenerowała sztuczna inteligencja (VoxCPM2)."
+    }
+  ],
+  "aktualnosci": [
+    {
+      "data": "2026-12-30",
+      "tytul": "Pierwsza wersja Border Launchera",
+      "tekst": "Launcher znajduje grę na komputerze, uruchamia ją i liczy czas gry.",
+      "obraz": "img/border.jpg"
+    },
+    {
+      "data": "2026-12-29",
+      "tytul": "Fabuła dema skończona",
+      "tekst": "Historia, którą opowie demo Naczelnego Dowództwa, jest gotowa.",
+      "obraz": "img/hall.jpg"
+    },
+    {
+      "data": "2026-12-28",
+      "tytul": "Plan produkcji zatwierdzony",
+      "tekst": "Zakres dema jest ustalony i zaczyna się praca nad około godziną gry.",
+      "obraz": "img/office.jpg"
+    }
+  ]
+}
