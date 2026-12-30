@@ -1,7 +1,7 @@
 {
   "name": "border-launcher",
   "productName": "Border Launcher",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Launcher gier Border Studio",
   "author": "Border Studio",
   "main": "main.js",

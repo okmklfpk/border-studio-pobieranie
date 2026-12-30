@@ -2,3 +2,4 @@ node_modules/
 dist/
 *.png.tmp
 gotowe/
+launcher/Border-Launcher*

@@ -6,7 +6,12 @@ const pobrane = path.join(os.homedir(), 'Downloads', 'NaczelneDowodztwo-demo', '
 fs.mkdirSync(path.join(pobrane, 'NaczelneDowodztwo'), { recursive: true });
 fs.writeFileSync('atrapa.cs', 'class A{[System.STAThread]static void Main(){System.IO.File.WriteAllText("dziala.txt",System.Environment.CurrentDirectory);System.Threading.Thread.Sleep(6000);}}');
 execFileSync('C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe', ['/nologo', '/target:winexe', '/out:' + path.join(pobrane, 'NaczelneDowodztwo.exe'), 'atrapa.cs'], { stdio: 'inherit' });
-const start = async () => { const a = await _electron.launch({ executablePath: path.resolve('dist/BorderLauncher/BorderLauncher.exe') }); const w = await a.firstWindow(); w.on('pageerror', e => { zle++; console.log('JS', e.message); }); await w.waitForSelector('#g-akcje button'); await w.waitForTimeout(800); return [a, w]; };
+// Instalujemy tak jak gracz, tylko bez okien, i testujemy zainstalowany program.
+execFileSync(path.resolve('Border-Launcher-Setup.exe'), ['/S']);
+const program = path.join(process.env.LOCALAPPDATA, 'Programs', 'Border Launcher', 'BorderLauncher.exe');
+ok('instalator działa', fs.existsSync(program));
+ok('jest skrót w menu Start', fs.existsSync(path.join(process.env.APPDATA, 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'Border Launcher.lnk')));
+const start = async () => { const a = await _electron.launch({ executablePath: program }); const w = await a.firstWindow(); w.on('pageerror', e => { zle++; console.log('JS', e.message); }); await w.waitForSelector('#g-akcje button'); await w.waitForTimeout(800); return [a, w]; };
 const akcje = w => w.$$eval('#g-akcje button', b => b.map(x => x.textContent));
 const mini = a => a.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].isMinimized());
 
@@ -29,4 +34,9 @@ const cel = path.join(process.env.LOCALAPPDATA, 'Border Studio', 'Gry', 'naczeln
 ok('pobiera i instaluje prawdziwe demo ' + blad, !blad && fs.statSync(path.join(cel, 'NaczelneDowodztwo', 'Binaries', 'Win64', 'NaczelneDowodztwo.exe')).size > 3e8);
 ok('można grać', (await akcje(w))[0] === 'Graj');
 await w.screenshot({ path: 'windows.png' });
-await a.close(); console.log(zle ? `Błędów: ${zle}` : 'Wszystko działa'); process.exit(zle ? 1 : 0);
+await a.close(); await new Promise(r => setTimeout(r, 2000));
+execFileSync(path.resolve('Border-Launcher-Setup.exe'), ['/S']); ok('ponowna instalacja', fs.existsSync(program));
+execFileSync(path.join(path.dirname(program), 'Odinstaluj.exe'), ['/S']);
+for (let i = 0; i < 30 && fs.existsSync(program); i++) await new Promise(r => setTimeout(r, 1000));
+ok('odinstalowanie usuwa launcher', !fs.existsSync(program)); ok('gra i zapisy zostają', fs.existsSync(path.join(cel, 'NaczelneDowodztwo.exe')));
+console.log(zle ? `Błędów: ${zle}` : 'Wszystko działa'); process.exit(zle ? 1 : 0);

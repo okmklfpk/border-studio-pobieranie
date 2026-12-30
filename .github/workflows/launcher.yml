@@ -23,8 +23,10 @@ jobs:
         working-directory: launcher/app
       - run: node pakuj.mjs
       - run: cd dist && zip -qr9 ../Border-Launcher.zip BorderLauncher
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq nsis
+      - run: makensis -V2 instalator.nsi
       - uses: actions/upload-artifact@v4
-        with: { name: launcher, path: launcher/Border-Launcher.zip, compression-level: 0, retention-days: 7 }
+        with: { name: launcher, path: launcher/Border-Launcher*, compression-level: 0, retention-days: 7 }
   test:
     needs: budowa
     runs-on: windows-2022
@@ -36,7 +38,6 @@ jobs:
         with: { node-version: 22 }
       - uses: actions/download-artifact@v4
         with: { name: launcher, path: launcher }
-      - run: 7z x Border-Launcher.zip -odist
       - run: npm ci --ignore-scripts
       - name: Test na Windows
         run: node test-windows.mjs
@@ -50,4 +51,4 @@ jobs:
         with: { name: launcher }
       - name: Dodaj do najnowszego wydania
         env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
-        run: gh release upload "$(gh release view --json tagName -q .tagName)" Border-Launcher.zip --clobber
+        run: gh release upload "$(gh release view --json tagName -q .tagName)" Border-Launcher-Setup.exe Border-Launcher.zip --clobber
