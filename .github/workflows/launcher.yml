@@ -5,13 +5,15 @@ on:
     paths: ['launcher/**', '.github/workflows/launcher.yml']
   workflow_dispatch:
 permissions:
-  contents: write
-concurrency: launcher-${{ github.ref }}
+  contents: read
+concurrency:
+  group: launcher-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
-  windows:
-    runs-on: windows-latest
-    timeout-minutes: 40
-    defaults: { run: { working-directory: launcher, shell: pwsh } }
+  budowa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults: { run: { working-directory: launcher } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -20,14 +22,32 @@ jobs:
       - run: npm ci --omit=dev
         working-directory: launcher/app
       - run: node pakuj.mjs
+      - run: cd dist && zip -qr9 ../Border-Launcher.zip BorderLauncher
+      - uses: actions/upload-artifact@v4
+        with: { name: launcher, path: launcher/Border-Launcher.zip, compression-level: 0, retention-days: 7 }
+  test:
+    needs: budowa
+    runs-on: windows-2022
+    timeout-minutes: 30
+    defaults: { run: { working-directory: launcher, shell: pwsh } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { name: launcher, path: launcher }
+      - run: 7z x Border-Launcher.zip -odist
+      - run: npm ci --ignore-scripts
       - name: Test na Windows
         run: node test-windows.mjs
-      - name: Paczka ZIP
-        run: 7z a -tzip -mx=9 Border-Launcher.zip ./dist/BorderLauncher
+  wydanie:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: launcher }
       - name: Dodaj do najnowszego wydania
-        if: github.ref == 'refs/heads/main'
-        env: { GH_TOKEN: '${{ github.token }}' }
-        run: |
-          $tag = gh release view --json tagName -q .tagName
-          if (-not $tag) { throw 'Brak wydania' }
-          gh release upload $tag Border-Launcher.zip --clobber
+        env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
+        run: gh release upload "$(gh release view --json tagName -q .tagName)" Border-Launcher.zip --clobber
