@@ -1,7 +1,7 @@
 name: Launcher
 on:
   push:
-    branches: [main, launcher]
+    branches: [main, launcher, sklep]
     paths: ['launcher/**', '.github/workflows/launcher.yml']
   workflow_dispatch:
 permissions:
@@ -26,7 +26,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq nsis
       - run: makensis -V2 instalator.nsi
       - uses: actions/upload-artifact@v4
-        with: { name: launcher, path: launcher/Border-Launcher*, compression-level: 0, retention-days: 7 }
+        with: { name: launcher, path: "launcher/Border-Launcher*\nlauncher/launcher.json", compression-level: 0, retention-days: 7 }
   test:
     needs: budowa
     runs-on: windows-2022
@@ -51,4 +51,7 @@ jobs:
         with: { name: launcher }
       - name: Dodaj do najnowszego wydania
         env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
-        run: gh release upload "$(gh release view --json tagName -q .tagName)" Border-Launcher-Setup.exe Border-Launcher.zip --clobber
+        run: |
+          tag="$(gh release view --json tagName -q .tagName)"
+          gh release upload "$tag" Border-Launcher-Setup.exe Border-Launcher.zip --clobber
+          gh release upload "$tag" launcher.json --clobber

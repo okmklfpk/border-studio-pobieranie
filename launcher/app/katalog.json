@@ -1,5 +1,6 @@
 {
-  "kanal": "",
+  "kanal": "https://raw.githubusercontent.com/okmklfpk/border-studio-pobieranie/main/kanal.json",
+  "wydanie": "https://api.github.com/repos/okmklfpk/border-studio-pobieranie/releases/latest",
   "demo": "https://github.com/okmklfpk/border-studio-pobieranie/releases/latest/download/NaczelneDowodztwo-demo.zip",
   "gry": [
     {
@@ -41,10 +42,141 @@
         ]
       ],
       "wymagania": "Windows 10 lub 11 (64-bitowy) i karta graficzna z obsługą DirectX 12. Jeśli gra działa zbyt wolno, obniż w niej ogólną jakość grafiki.",
-      "uwagi": "Wydarzenia i postacie są fikcyjne. Głosy postaci wygenerowała sztuczna inteligencja (VoxCPM2)."
+      "uwagi": "Wydarzenia i postacie są fikcyjne. Głosy postaci wygenerowała sztuczna inteligencja (VoxCPM2).",
+      "galeria": [
+        "img/border.jpg",
+        "img/office.jpg",
+        "img/hall.jpg"
+      ],
+      "postacie": {
+        "Radecki": "gen. Radecki",
+        "Lewandowski": "Lewandowski",
+        "Wysocka": "Anna Wysocka",
+        "Radarowe": "Obsługa radaru"
+      }
+    }
+  ],
+  "sklep": [
+    {
+      "id": "nd-demo",
+      "typ": "gra",
+      "gra": "naczelne-dowodztwo",
+      "tytul": "Naczelne Dowództwo: demo",
+      "krotko": "Zagraj w wersję roboczą dema.",
+      "cena": "Za darmo",
+      "obraz": "img/border.jpg",
+      "galeria": [
+        "img/border.jpg",
+        "img/office.jpg",
+        "img/hall.jpg"
+      ],
+      "opis": "Realistyczny thriller polityczno-wojskowy o władzy nad armią skupionej w jednych rękach. Demo jest w produkcji, więc zawartość zmienia się z każdą wersją.",
+      "cechy": [
+        "Rozmowy, w których sam wybierasz odpowiedź",
+        "Decyzje wpływające na zaufanie ludzi wokół ciebie",
+        "Polska i angielska wersja językowa"
+      ],
+      "dane": [
+        [
+          "Gatunek",
+          "Thriller polityczno-wojskowy"
+        ],
+        [
+          "Silnik",
+          "Unreal Engine 5"
+        ],
+        [
+          "System",
+          "Windows 10 i 11 (64-bitowy)"
+        ],
+        [
+          "Grafika",
+          "Karta z obsługą DirectX 12"
+        ],
+        [
+          "Stan",
+          "Wersja robocza"
+        ]
+      ]
+    },
+    {
+      "id": "nd-pelna",
+      "typ": "gra",
+      "tytul": "Naczelne Dowództwo",
+      "krotko": "Pełna wersja gry jest w produkcji.",
+      "cena": "Zapowiedź",
+      "obraz": "img/hall.jpg",
+      "galeria": [
+        "img/hall.jpg",
+        "img/border.jpg",
+        "img/office.jpg"
+      ],
+      "opis": "Pełna wersja thrillera o Operatorze Sił Zbrojnych, człowieku, który może dowodzić armią według własnego uznania. Gra jest w produkcji i nie można jej jeszcze kupić.",
+      "cechy": [
+        "Do każdego pomieszczenia ma dać się wejść",
+        "Wnętrza urządzone do ostatniego kąta"
+      ],
+      "dane": [
+        [
+          "Gatunek",
+          "Thriller polityczno-wojskowy"
+        ],
+        [
+          "Silnik",
+          "Unreal Engine 5"
+        ],
+        [
+          "Premiera",
+          "Planowana na 2027 rok"
+        ],
+        [
+          "Cena",
+          "Jeszcze nieustalona"
+        ]
+      ]
+    },
+    {
+      "id": "tapety",
+      "typ": "dodatek",
+      "tytul": "Tapety Border Studio",
+      "krotko": "Trzy grafiki studia na pulpit.",
+      "cena": "Za darmo",
+      "obraz": "img/office.jpg",
+      "galeria": [
+        "img/office.jpg",
+        "img/border.jpg",
+        "img/hall.jpg"
+      ],
+      "pliki": [
+        "border.jpg",
+        "office.jpg",
+        "hall.jpg"
+      ],
+      "opis": "Trzy grafiki koncepcyjne: nocne przejście graniczne, gabinet i sala obrad. Launcher zapisze je w folderze Obrazy.",
+      "cechy": [],
+      "dane": [
+        [
+          "Rodzaj",
+          "Grafiki koncepcyjne"
+        ],
+        [
+          "Rozdzielczość",
+          "1920 × 1080 i 1600 × 900"
+        ],
+        [
+          "Format",
+          "JPG"
+        ]
+      ]
     }
   ],
   "aktualnosci": [
+    {
+      "data": "2026-12-31",
+      "tytul": "Border Launcher 0.3",
+      "tekst": "Launcher ma sklep, nową bibliotekę, statystyki, kopie zapisów i sam wykrywa nowe wersje dema.",
+      "obraz": "img/office.jpg"
+    },
     {
       "data": "2026-12-30",
       "tytul": "Pierwsza wersja Border Launchera",

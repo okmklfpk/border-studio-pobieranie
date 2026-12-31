@@ -24,5 +24,6 @@ Jeśli Windows pokaże okno "System Windows ochronił ten komputer", to dlatego,
 Launcher szuka też gry w Pobranych, na Pulpicie i w Dokumentach.
 `.replace(/\n/g, '\r\n'));
 fs.renameSync(dir, 'dist/BorderLauncher');
+fs.writeFileSync('launcher.json', JSON.stringify({ wersja: version }));
 fs.writeFileSync('dist/wersja.nsh', `!define WERSJA "${version}"\n`);
 console.log('Zbudowano', version);

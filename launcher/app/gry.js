@@ -109,10 +109,71 @@ async function pobierz(url, plik, sha256, postep, sygnal, test) {
     for await (const c of r.body) { suma.update(c); await f.writeFile(c); ile += c.length; postep(ile, razem); }
   } finally { await f.close(); }
   if (razem && ile !== razem) throw new Error('Pobieranie zostało przerwane. Spróbuj jeszcze raz.');
-  if (sha256 && suma.digest('hex') !== String(sha256).toLowerCase()) {
+  const hex = suma.digest('hex');
+  if (sha256 && hex !== String(sha256).toLowerCase()) {
     await fsp.rm(plik, { force: true });
     throw new Error('Pobrany plik jest uszkodzony. Spróbuj jeszcze raz.');
   }
+  return hex;
 }
 
-module.exports = { rozpakuj, jest, toFolderGry, szukajW, znajdz, zainstalujZip, pobierz, adresOk };
+async function sumaPliku(plik) {
+  const h = crypto.createHash('sha256');
+  for await (const c of fs.createReadStream(plik)) h.update(c);
+  return h.digest('hex');
+}
+
+async function rozmiar(dir) {
+  let ile = 0;
+  for (const w of await fsp.readdir(dir, { withFileTypes: true }).catch(() => [])) {
+    const p = path.join(dir, w.name);
+    if (w.isDirectory()) ile += await rozmiar(p);
+    else if (w.isFile()) ile += (await fsp.stat(p).catch(() => ({ size: 0 }))).size;
+  }
+  return ile;
+}
+
+// Kopie zapisów: osobny folder na każdą kopię, nazwa = data, godzina i powód.
+const NAZWA_KOPII = /^\d{4}-\d\d-\d\d_\d\d-\d\d-\d\d(-\d+)?_(reczna|auto|przed)$/;
+const folderZapisow = (folder, gra) => path.join(folder, gra.folderDanych, 'Saved', 'SaveGames');
+async function listaKopii(baza) {
+  const r = [];
+  for (const w of await fsp.readdir(baza, { withFileTypes: true }).catch(() => []))
+    if (w.isDirectory() && NAZWA_KOPII.test(w.name)) r.push({ nazwa: w.name, rodzaj: w.name.split('_').pop(), rozmiar: await rozmiar(path.join(baza, w.name)) });
+  return r.sort((a, b) => b.nazwa.localeCompare(a.nazwa));
+}
+async function zrobKopie(folder, gra, baza, rodzaj) {
+  const z = folderZapisow(folder, gra);
+  if (!(await fsp.readdir(z).catch(() => [])).length) return null;
+  const d = new Date(), p = n => String(n).padStart(2, '0');
+  const czas = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}_${p(d.getHours())}-${p(d.getMinutes())}-${p(d.getSeconds())}`;
+  let nazwa = `${czas}_${rodzaj}`;
+  for (let i = 2; await jest(path.join(baza, nazwa)); i++) nazwa = `${czas}-${i}_${rodzaj}`;
+  await fsp.mkdir(baza, { recursive: true });
+  await fsp.cp(z, path.join(baza, nazwa), { recursive: true });
+  if (rodzaj === 'auto') for (const k of (await listaKopii(baza)).filter(k => k.rodzaj === 'auto').slice(10)) await fsp.rm(path.join(baza, k.nazwa), { recursive: true, force: true });
+  return nazwa;
+}
+async function przywrocKopie(folder, gra, baza, nazwa) {
+  if (!NAZWA_KOPII.test(nazwa) || !await jest(path.join(baza, nazwa))) throw new Error('Nie ma takiej kopii.');
+  const z = folderZapisow(folder, gra), tmp = z + '.nowe', stare = z + '.stare';
+  await zrobKopie(folder, gra, baza, 'przed');
+  await fsp.rm(tmp, { recursive: true, force: true }); await fsp.rm(stare, { recursive: true, force: true });
+  await fsp.cp(path.join(baza, nazwa), tmp, { recursive: true });
+  if (await jest(z)) await fsp.rename(z, stare);
+  try { await fsp.rename(tmp, z); } catch (e) { if (await jest(stare)) await fsp.rename(stare, z); throw e; }
+  await fsp.rm(stare, { recursive: true, force: true }).catch(() => {});
+}
+
+// Gra sama eksportuje decyzje do pliku JSON. Bierzemy z niego tylko to, co znamy.
+async function decyzje(folder, gra) {
+  try {
+    const j = JSON.parse(await fsp.readFile(path.join(folderZapisow(folder, gra), 'ND_DecyzjeDema.json'), 'utf8'));
+    const fakty = (Array.isArray(j.facts) ? j.facts : []).filter(f => typeof f === 'string');
+    const zaufanie = Object.entries(gra.postacie || {}).filter(([k]) => Number.isFinite(j.trust?.[k])).map(([k, n]) => ({ kto: n, ile: Math.max(0, Math.min(100, Math.round(j.trust[k]))) }));
+    const pokoje = fakty.filter(f => f.startsWith('Fakt.Pokoj.')).length;
+    return { zaufanie, pokoje, decyzje: fakty.length - pokoje };
+  } catch { return null; }
+}
+
+module.exports = { rozpakuj, jest, toFolderGry, szukajW, znajdz, zainstalujZip, pobierz, adresOk, sumaPliku, rozmiar, listaKopii, zrobKopie, przywrocKopie, decyzje, NAZWA_KOPII };

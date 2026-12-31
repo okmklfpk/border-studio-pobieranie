@@ -3,3 +3,4 @@ dist/
 *.png.tmp
 gotowe/
 launcher/Border-Launcher*
+launcher/launcher.json
