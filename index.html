@@ -34,7 +34,7 @@ p{margin:0;max-width:60ch}a{color:inherit}img{display:block;width:100%;object-fi
 .top nav{display:flex;gap:0 6px}.top nav a{display:flex;align-items:center;min-height:68px;padding:0 16px;font-weight:600;color:var(--mut);text-decoration:none}
 .top nav a:hover,.top nav a[aria-current]{color:#fff;box-shadow:inset 0 -4px var(--red)}
 @media(max-width:760px){html{scroll-padding-top:20px}.top{position:static;padding:0}.logo{margin:12px 20px 4px}.top nav{width:100%;flex-wrap:wrap;padding:0 12px 6px;gap:0}.top nav a{min-height:44px;padding:0 8px;font-size:16px}}
-.hero{display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(28px,4vw,56px) var(--g) clamp(28px,3vw,48px);position:relative;overflow:hidden;height:max(700px,min(100vh - 68px,900px));isolation:isolate}
+.hero{display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(28px,4vw,56px) var(--g) 150px;position:relative;overflow:hidden;height:max(700px,min(100vh - 68px,900px));isolation:isolate}
 .sky{position:absolute;inset:0;z-index:-1;overflow:hidden;container-type:size}
 .shot{position:absolute;left:50%;top:40%;width:max(100cqw,215cqh);aspect-ratio:16/9;translate:-50% -50%;background:url(img/border.jpg) center/100% 100%;animation:push 26s ease-in-out infinite alternate}
 .shot::before,.shot::after{content:"";position:absolute;translate:-50% -50%;aspect-ratio:1;mix-blend-mode:screen}
@@ -57,6 +57,11 @@ p{margin:0;max-width:60ch}a{color:inherit}img{display:block;width:100%;object-fi
 @keyframes hop{40%{transform:translateY(-9px)}}@keyframes drop{0%{transform:translateY(-10px);opacity:0}45%,75%{transform:none;opacity:1}100%{transform:translateY(8px);opacity:0}}@keyframes stripe{to{transform:translateY(-22px)}}@keyframes write{from{transform:scaleX(0)}}
 .wait{opacity:0;transform:translateY(36px)}.show{transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1)}
 .hero p{margin-top:18px;max-width:48ch;color:#d5dbe1}
+.gate{--st:repeating-linear-gradient(118deg,#ede8dc 0 clamp(40px,4.6vw,74px),#c8322b 0 clamp(80px,9.2vw,148px));position:absolute;inset:auto 0 0;height:150px;z-index:0;pointer-events:none}.mid{position:relative;z-index:1}
+.arm{position:absolute;left:-4vw;right:calc(var(--g) + 30px);bottom:74px;height:clamp(20px,2.1vw,32px);transform-origin:100% 50%;rotate:calc(var(--up-,0)*72deg);background:linear-gradient(#fff3,#0000 35%,#0007),var(--st);box-shadow:0 18px 26px #0008}
+.post{position:absolute;right:var(--g);bottom:0;width:60px;height:128px;background:linear-gradient(90deg,#3a4653,#1c242e 45%,#0f141b);clip-path:polygon(0 12%,50% 0,100% 12%,100% 100%,0 100%)}
+.gate::after{content:"";position:absolute;right:0;bottom:0;width:calc(var(--g) + 92px);height:10px;background:linear-gradient(90deg,#28313c00,#3a4653 40px)}
+.post::after{content:"";position:absolute;left:50%;top:38px;width:22px;height:22px;translate:-50% 0;border-radius:50%;background:#d8202f;animation:blink 2.4s ease-in-out infinite}
 .strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
 .strip a{background:var(--up);padding:18px 22px;text-decoration:none}.strip a:hover{background:#27323f}
 .strip span,time{display:block;color:var(--mut);font-size:15px;margin-bottom:4px}
@@ -73,13 +78,12 @@ p{margin:0;max-width:60ch}a{color:inherit}img{display:block;width:100%;object-fi
 <a href="#studio"><svg viewBox="0 0 72 72" aria-hidden="true"><clipPath id="po"><path d="M25 14 36 4l11 10v48H25z"/></clipPath><g clip-path="url(#po)"><path fill="#eef1f4" d="M20 0h32v66H20z"/><path class="st" fill="#d8202f" d="M20 26 52 8v11L20 37zM20 48l32-18v11L20 59zM20 70l32-18v11L20 81zM20 92l32-18v11L20 103z"/></g><path fill="#a9b3be" d="M12 62h48v5H12z"/></svg>Studio</a>
 <a href="#opinie"><svg viewBox="0 0 72 72" aria-hidden="true"><path fill="#eef1f4" d="M4 8h64v42H34L20 64V50H4z"/><path class="ln" fill="#d8202f" d="M14 18h44v7H14z"/><path class="ln b3" fill="#1c242e" d="M14 32h30v6H14z"/></svg>Opinie</a>
 </nav></div>
-<div class="in" style="width:100%">
-<div class="strip"><a href="#gry"><span>W&nbsp;produkcji</span><h3>Naczelne Dowództwo</h3></a><a href="#launcher"><span>Do pobrania</span><h3>Border Launcher</h3></a></div></div></section>
+<div class="gate" aria-hidden="true"><i class="arm"></i><i class="post"></i></div></section>
 
 <style>
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px 64px;align-items:center}.two p{margin-top:20px}.two img{aspect-ratio:3/2;height:auto}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(40px,5vw,72px)}
-.three>div{background:var(--up);padding:26px}.three p{margin-top:8px;color:var(--mut)}.three svg{width:56px;height:56px;margin-bottom:16px;display:block}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 48px;margin-top:clamp(48px,6vw,88px)}
+.three>div{border-top:1px solid #3a4653;padding-top:22px}.three p{margin-top:8px;color:var(--mut)}.three svg{width:56px;height:56px;margin-bottom:16px;display:block}
 @media(max-width:860px){.two,.three{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="studio"><div class="in"><div class="two"><div><h2>Jedna osoba, jedna wizja, własne gry</h2>
@@ -89,43 +93,33 @@ p{margin:0;max-width:60ch}a{color:inherit}img{display:block;width:100%;object-fi
 <div class="three"><div><h3>Światy bez atrap</h3><p>Do każdego pomieszczenia ma dać się wejść, a&nbsp;w&nbsp;środku ma czekać coś do zrobienia.</p></div><div><h3>Realizm</h3><p>Miejsca i&nbsp;wydarzenia mają być wiarygodne, a&nbsp;wnętrza w&nbsp;pełni urządzone.</p></div><div><h3>Praca etapami</h3><p>Najpierw mniejsza, dopracowana całość, potem kolejny krok. Gotowe jest to, co zostało sprawdzone.</p></div></div></div></section>
 
 <style>
-#gry{background:var(--side)}
+#gry{background:var(--side);padding-inline:0}#gry>.in{padding-inline:var(--g);max-width:calc(1280px + 2*var(--g))}.game>.in{padding-inline:var(--g);max-width:calc(1280px + 2*var(--g));padding-top:28px}
 .head{display:flex;flex-wrap:wrap;gap:12px 48px;align-items:end;justify-content:space-between;margin-bottom:clamp(28px,3.5vw,48px)}
-.game{background:var(--up)}
-.pic{min-height:clamp(400px,42vw,580px);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(22px,3vw,44px);background:linear-gradient(#1c242e00 25%,#1c242ed0 72%,#1c242e),url(img/hall.jpg) 46% 30%/cover}
-.pic h3{font-size:clamp(40px,5vw,72px)}.pic p{margin-top:12px;max-width:50ch}
-dl{margin:0;padding:0 clamp(22px,3vw,44px) clamp(22px,3vw,40px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 32px}
+.pic{min-height:clamp(520px,58vw,860px);display:flex;align-items:flex-end;padding:clamp(28px,4vw,64px) var(--g) 20px;background:linear-gradient(var(--side),#090c1100 22%,#090c1100 35%,#090c11c8 78%,var(--side)),url(img/hall.jpg) 46% 30%/cover}.pic .in{width:100%}
+.pic h3{font-size:clamp(50px,8vw,124px);line-height:.95}.pic p{margin-top:12px;max-width:50ch}
+dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 32px}
 dl div{border-top:1px solid #3a4653;padding-top:14px}dt{color:var(--mut);font-size:15px}dd{margin:2px 0 0;font-weight:600;font-size:18px;line-height:1.35}
-@media(max-width:860px){dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){dl{grid-template-columns:minmax(0,1fr)}}
+.road{margin-top:clamp(56px,7vw,104px)}.road h3{font-size:clamp(32px,3.4vw,48px)}
+.road ol{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:1.1fr 1fr 1fr}
+.road li{padding:0 28px 0 0}.road li::before{content:"";display:block;height:22px;margin:0 -28px 22px 0;background:var(--up)}.road li+li::before{border-left:4px solid var(--side)}
+.road li.on::before{background:linear-gradient(#fff3,#0000 35%,#0006),repeating-linear-gradient(118deg,#ede8dc 0 34px,#c8322b 0 68px)}.road li:last-child::before{margin-right:-28px}
+.road span{display:block;color:var(--mut)}.road b{display:block;font-size:22px;line-height:1.3;margin-bottom:4px}
+@media(max-width:860px){.road ol{grid-template-columns:minmax(0,1fr);gap:26px}.road li,.road li::before,.road li:last-child::before{padding:0;margin-right:0}.road li::before{margin-bottom:12px;height:16px}.road li+li::before{border:0}}
 </style>
 <section class="band" id="gry"><div class="in"><div class="head"><h2>Gry studia</h2><p class="mut">Naczelne Dowództwo to pierwsza gra w&nbsp;katalogu. Kolejne pojawią się tutaj.</p></div>
-<article class="game"><div class="pic"><h3>Naczelne Dowództwo</h3><p class="big">Realistyczny thriller polityczno-wojskowy o&nbsp;władzy nad armią skupionej w&nbsp;jednych rękach.</p>
-<div class="act"><a class="btn" href="#launcher">Zagraj przez Border Launcher</a><span>Wersję roboczą dema pobierzesz w&nbsp;launcherze. Ukończone demo planowane na marzec 2027.</span></div></div><dl><div><dt>Gatunek</dt><dd>Thriller polityczno-wojskowy</dd></div><div><dt>Silnik</dt><dd>Unreal Engine 5</dd></div><div><dt>Długość dema</dt><dd>Około 60 minut</dd></div><div><dt>Pełna gra</dt><dd>Planowana na 2027 rok</dd></div></dl></article></div></section>
+</div><article class="game"><div class="pic"><div class="in"><h3>Naczelne Dowództwo</h3><p class="big">Realistyczny thriller polityczno-wojskowy o&nbsp;władzy nad armią skupionej w&nbsp;jednych rękach.</p>
+<div class="act"><a class="btn" href="#launcher">Zagraj przez Border Launcher</a><span>Wersję roboczą dema pobierzesz w&nbsp;launcherze.</span></div></div></div><div class="in"><dl><div><dt>Gatunek</dt><dd>Thriller polityczno-wojskowy</dd></div><div><dt>Silnik</dt><dd>Unreal Engine 5</dd></div><div><dt>Długość dema</dt><dd>Około 60 minut</dd></div></dl>
+<div class="road"><h3>Droga do premiery</h3><ol><li class="on"><b>Wersja robocza dema</b><span>Już teraz, w&nbsp;Border Launcherze</span></li><li><b>Ukończone demo</b><span>Planowane na marzec 2027</span></li><li><b>Pełna gra</b><span>Planowana na 2027 rok</span></li></ol></div></div></article></section>
 
 <style>
 #launcher{background:var(--btn)}
-.la{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:44px 64px;align-items:center}
+.la{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:44px 64px;align-items:center}
 .la p{margin-top:20px}.la ul{margin:26px 0 0;padding:0;list-style:none}.la li{padding:12px 0;border-top:1px solid #ffffff55}.la .tag{background:var(--side)}
 .dl{background:var(--side)}.dl:hover{background:#fff;color:var(--side)}.la .cap{font-size:14px;margin-top:12px}
-.win{background:#0f141b;color:#eef1f4;box-shadow:0 30px 70px #24070d99;border:1px solid #ffffff24}
-.bar{display:flex;align-items:center;height:36px;padding-left:14px;font-size:14px;color:#a9b3be;background:#090c11}
-.bar i{margin-left:auto;display:flex}.bar svg{width:44px;height:36px}.bar svg+svg{width:44px}
-.app{display:grid;grid-template-columns:168px minmax(0,1fr);height:clamp(400px,33vw,500px)}
-.side{background:#090c11;padding:18px 12px;display:flex;flex-direction:column;gap:4px}
-.side>svg{width:112px;height:auto;margin:0 0 20px 10px}
-.side button{font:600 16px Barlow,sans-serif;color:#a9b3be;background:none;border:0;min-height:44px;text-align:left;padding:0 12px;cursor:pointer}
-.side button:hover{color:#fff}.side button[aria-selected=true]{background:#1c242e;color:#fff;box-shadow:inset 4px 0 #d8202f}
-.side small{margin-top:auto;padding-left:12px;color:#a9b3be;font-size:13px}
-.pane{position:relative;overflow:auto}.pane[hidden]{display:none}
-.lib{background:linear-gradient(#090c1120,#090c1100 30%,#090c11e8 86%),url(img/border.jpg) 46% 40%/cover;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(18px,2vw,30px)}
-.lib h3{font-size:clamp(32px,3.4vw,52px)}.lib p{margin:8px 0 0;font-size:16px;color:#d5dbe1}
-.go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:16px}.go b{background:#c21827;padding:11px 22px}.go span{font-size:15px;color:#d5dbe1}
-.pad{padding:clamp(18px,2vw,30px)}.pad h3{font-size:34px;margin-bottom:14px}
-.pad div{padding:13px 0;border-top:1px solid #28313c;font-size:16px;display:flex;justify-content:space-between;gap:16px}.pad div span{color:#a9b3be}
-
-.win .app{height:clamp(390px,32vw,470px)}.win .lib h3{font-size:clamp(30px,3vw,46px)}
+.scr{box-shadow:0 30px 70px #0009}.scr img{height:auto;aspect-ratio:16/10}
+.tabs{display:flex;background:var(--side)}.tabs button{flex:1;min-height:52px;padding:0 10px;font:inherit;font-weight:600;color:var(--mut);background:none;border:0;cursor:pointer}.tabs button:hover,.tabs button[aria-selected=true]{color:#fff}.tabs button[aria-selected=true]{box-shadow:inset 0 -4px var(--red)}
 @media(max-width:960px){.la{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.win .app{grid-template-columns:minmax(0,1fr);height:auto}.side{flex-direction:row;padding:6px}.side>svg,.side small{display:none}.side button{flex:1;padding:0 6px;text-align:center;font-size:15px}.side button[aria-selected=true]{box-shadow:inset 0 -3px #d8202f}.pane{height:340px}}
 </style>
 <style>
 .ost{margin-top:20px;max-width:560px;border-top:1px solid rgba(255,255,255,.35);border-bottom:1px solid rgba(255,255,255,.35)}
@@ -135,19 +129,13 @@ dl div{border-top:1px solid #3a4653;padding-top:14px}dt{color:var(--mut);font-si
 .la .ost ol{margin:12px 0;padding-left:22px;list-style:decimal}.la .ost ol li{display:list-item;padding:3px 0;border:0}.ost b{color:#fff}
 </style>
 <section class="band" id="launcher"><div class="in la"><div><h2>Border Launcher</h2><p class="big">Jeden program do wszystkich gier studia. Przez niego pobierzesz też demo Naczelnego Dowództwa.</p>
-<ul><li><b>Biblioteka</b> wszystkich gier w&nbsp;jednym oknie</li><li><b>Demo</b> instalowane jednym kliknięciem, z&nbsp;zachowaniem zapisów</li><li><b>Aktualności</b> o&nbsp;postępach prac</li></ul>
+<ul><li><b>Biblioteka</b> wszystkich gier w&nbsp;jednym oknie</li><li><b>Demo</b> instalowane jednym kliknięciem, z&nbsp;zachowaniem zapisów</li><li><b>Statystyki</b>, kopie zapisów i&nbsp;automatyczne aktualizacje</li></ul>
 <div class="act"><a class="btn dl" href="https://github.com/okmklfpk/border-studio-pobieranie/releases/latest/download/Border-Launcher-Setup.exe">Pobierz launcher (109&nbsp;MB)</a><span>Windows 10 i&nbsp;11, wersja robocza</span></div>
 <details class="ost"><summary>Przeglądarka ostrzega przed plikiem?</summary><div><p>To normalne przy nowych programach. Launcher nie ma jeszcze podpisu cyfrowego i&nbsp;pobrało go niewiele osób, więc Windows go nie zna.</p>
 <ol><li>Przy komunikacie o&nbsp;pobieraniu kliknij <b>„…”</b>, a&nbsp;potem <b>Zachowaj</b>.</li><li>Jeśli przeglądarka zapyta ponownie, wybierz <b>Pokaż więcej</b> i&nbsp;<b>Zachowaj mimo to</b>.</li><li>Otwórz plik. W&nbsp;niebieskim oknie Windows kliknij <b>Więcej informacji</b>, a&nbsp;potem <b>Uruchom mimo to</b>.</li></ol>
 <p>Nazwy przycisków są z&nbsp;Microsoft Edge, w&nbsp;innych przeglądarkach mogą się różnić. Pobieraj launcher tylko z&nbsp;tej strony. Jeśli antywirus nazwie plik wirusem, nie uruchamiaj go.</p></div></details></div>
-<div><div class="win">
-<div class="bar">Border Launcher<i aria-hidden="true"><svg viewBox="0 0 44 36"><path stroke="#a9b3be" d="M17 18h10"/></svg><svg viewBox="0 0 44 36"><path stroke="#a9b3be" fill="none" d="M17.5 13.5h9v9h-9z"/></svg><svg viewBox="0 0 44 36"><path stroke="#a9b3be" d="m17 13 10 10m0-10L17 23"/></svg></i></div>
-<div class="app"><div class="side" role="tablist" aria-label="Launcher"><svg class="mark" role="img" aria-label="Border Studio" viewBox="0 0 664 300"  xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="lz"><path d="M0 26 L30 0 L60 26 L60 300 L0 300Z"/></clipPath></defs><g clip-path="url(#lz)"><rect width="60" height="300" fill="#EDE8DC"/><path d="M0 96 L60 62 L60 99 L0 133Z" fill="#C8322B"/><path d="M0 170 L60 136 L60 173 L0 207Z" fill="#C8322B"/><path d="M0 244 L60 210 L60 247 L0 281Z" fill="#C8322B"/><path d="M0 318 L60 284 L60 321 L0 355Z" fill="#C8322B"/></g><path d="M150.33 160.00H116.63Q115.68 160.00 115.01 159.33Q114.34 158.66 114.34 157.70V28.30Q114.34 27.34 115.01 26.67Q115.68 26.00 116.63 26.00H146.88Q165.07 26.00 175.40 35.19Q185.74 44.38 185.74 61.99Q185.74 81.71 171.77 90.13Q170.81 90.70 171.38 91.28Q178.85 96.06 183.06 104.10Q187.27 112.14 187.27 123.25Q187.27 140.86 177.03 150.43Q166.79 160.00 150.33 160.00ZM136.54 46.10V81.71Q136.54 82.66 137.50 82.66H147.26Q155.11 82.66 159.51 77.88Q163.92 73.09 163.92 64.29Q163.92 55.10 159.51 50.12Q155.11 45.14 147.26 45.14H137.50Q136.54 45.14 136.54 46.10ZM165.07 120.18Q165.07 110.23 160.66 104.58Q156.26 98.93 148.60 98.93H137.50Q136.54 98.93 136.54 99.89V139.71Q136.54 140.67 137.50 140.67H148.60Q156.26 140.67 160.66 135.31Q165.07 129.95 165.07 120.18ZM206.89 125.16V60.84Q206.89 44.38 216.94 34.42Q226.99 24.47 243.45 24.47Q259.91 24.47 270.06 34.42Q280.21 44.38 280.21 60.84V125.16Q280.21 141.62 270.06 151.58Q259.91 161.53 243.45 161.53Q226.99 161.53 216.94 151.58Q206.89 141.62 206.89 125.16ZM258.00 126.12V59.88Q258.00 52.61 253.98 48.11Q249.96 43.61 243.45 43.61Q236.94 43.61 233.02 48.11Q229.09 52.61 229.09 59.88V126.12Q229.09 133.39 233.02 137.89Q236.94 142.39 243.45 142.39Q249.96 142.39 253.98 137.89Q258.00 133.39 258.00 126.12ZM355.53 158.09 339.26 103.15Q338.87 102.38 338.30 102.38H328.15Q327.20 102.38 327.20 103.34V157.70Q327.20 158.66 326.53 159.33Q325.86 160.00 324.90 160.00H307.29Q306.33 160.00 305.66 159.33Q304.99 158.66 304.99 157.70V28.30Q304.99 27.34 305.66 26.67Q306.33 26.00 307.29 26.00H343.28Q353.42 26.00 361.17 30.88Q368.93 35.76 373.23 44.66Q377.54 53.57 377.54 65.05Q377.54 76.92 372.95 85.53Q368.35 94.15 360.12 98.55Q359.36 98.74 359.55 99.70L378.31 157.32Q378.50 157.70 378.50 158.28Q378.50 160.00 376.39 160.00H358.02Q356.10 160.00 355.53 158.09ZM327.20 46.10V84.19Q327.20 85.15 328.15 85.15H339.83Q346.72 85.15 351.03 79.79Q355.34 74.43 355.34 65.24Q355.34 56.05 351.03 50.60Q346.72 45.14 339.83 45.14H328.15Q327.20 45.14 327.20 46.10ZM399.65 157.70V28.30Q399.65 27.34 400.32 26.67Q400.99 26.00 401.94 26.00H434.68Q451.14 26.00 461.00 35.95Q470.86 45.91 470.86 62.56V123.44Q470.86 140.09 461.00 150.05Q451.14 160.00 434.68 160.00H401.94Q400.99 160.00 400.32 159.33Q399.65 158.66 399.65 157.70ZM422.81 140.86 434.30 140.67Q440.61 140.67 444.54 135.59Q448.46 130.52 448.65 122.10V63.90Q448.65 55.29 444.73 50.22Q440.80 45.14 434.10 45.14H422.81Q421.85 45.14 421.85 46.10V139.90Q421.85 140.86 422.81 140.86ZM560.92 45.14H519.57Q518.61 45.14 518.61 46.10V82.28Q518.61 83.24 519.57 83.24H544.07Q545.03 83.24 545.70 83.91Q546.37 84.58 546.37 85.53V100.27Q546.37 101.23 545.70 101.90Q545.03 102.57 544.07 102.57H519.57Q518.61 102.57 518.61 103.53V139.90Q518.61 140.86 519.57 140.86H560.92Q561.88 140.86 562.55 141.53Q563.22 142.20 563.22 143.15V157.70Q563.22 158.66 562.55 159.33Q561.88 160.00 560.92 160.00H498.71Q497.75 160.00 497.08 159.33Q496.41 158.66 496.41 157.70V28.30Q496.41 27.34 497.08 26.67Q497.75 26.00 498.71 26.00H560.92Q561.88 26.00 562.55 26.67Q563.22 27.34 563.22 28.30V42.85Q563.22 43.80 562.55 44.47Q561.88 45.14 560.92 45.14ZM636.63 158.09 620.35 103.15Q619.97 102.38 619.40 102.38H609.25Q608.29 102.38 608.29 103.34V157.70Q608.29 158.66 607.62 159.33Q606.95 160.00 606.00 160.00H588.39Q587.43 160.00 586.76 159.33Q586.09 158.66 586.09 157.70V28.30Q586.09 27.34 586.76 26.67Q587.43 26.00 588.39 26.00H624.37Q634.52 26.00 642.27 30.88Q650.03 35.76 654.33 44.66Q658.64 53.57 658.64 65.05Q658.64 76.92 654.05 85.53Q649.45 94.15 641.22 98.55Q640.45 98.74 640.65 99.70L659.41 157.32Q659.60 157.70 659.60 158.28Q659.60 160.00 657.49 160.00H639.11Q637.20 160.00 636.63 158.09ZM608.29 46.10V84.19Q608.29 85.15 609.25 85.15H620.93Q627.82 85.15 632.13 79.79Q636.43 74.43 636.43 65.24Q636.43 56.05 632.13 50.60Q627.82 45.14 620.93 45.14H609.25Q608.29 45.14 608.29 46.10Z" fill="#EDE8DC"/><path d="M110.69 275.19V272.07Q110.69 270.58 112.17 270.58H116.93Q118.41 270.58 118.41 272.07V274.89Q118.41 283.66 122.79 289.01Q127.18 294.35 134.16 294.35Q141.14 294.35 145.75 289.15Q150.35 283.95 150.35 275.63Q150.35 270.14 148.20 266.13Q146.05 262.11 142.70 259.22Q139.36 256.32 131.78 250.53Q124.06 244.73 119.97 240.94Q115.89 237.15 113.21 231.88Q110.54 226.61 110.54 219.33Q110.54 207.89 116.93 201.35Q123.31 194.81 133.42 194.81Q144.26 194.81 150.80 202.09Q157.34 209.37 157.34 221.26V224.97Q157.34 226.46 155.85 226.46H150.95Q149.46 226.46 149.46 224.97V221.26Q149.46 212.49 145.08 207.07Q140.70 201.65 133.42 201.65Q126.88 201.65 122.57 206.33Q118.26 211.01 118.26 219.47Q118.26 224.53 120.12 228.24Q121.98 231.95 125.47 235.22Q128.96 238.49 136.09 243.84Q144.86 250.38 149.17 254.39Q153.47 258.40 155.78 263.15Q158.08 267.91 158.08 274.59Q158.08 286.78 151.47 293.98Q144.86 301.19 134.31 301.19Q123.76 301.19 117.22 293.98Q110.69 286.78 110.69 275.19ZM260.57 197.49V201.50Q260.57 202.98 259.09 202.98H239.33Q238.73 202.98 238.73 203.58V298.51Q238.73 300.00 237.25 300.00H232.34Q230.86 300.00 230.86 298.51V203.58Q230.86 202.98 230.26 202.98H211.69Q210.21 202.98 210.21 201.50V197.49Q210.21 196.00 211.69 196.00H259.09Q260.57 196.00 260.57 197.49ZM316.86 273.11V197.49Q316.86 196.00 318.34 196.00H323.25Q324.73 196.00 324.73 197.49V274.00Q324.73 283.06 329.26 288.63Q333.79 294.21 341.22 294.21Q348.65 294.21 353.33 288.63Q358.01 283.06 358.01 274.00V197.49Q358.01 196.00 359.50 196.00H364.40Q365.89 196.00 365.89 197.49V273.11Q365.89 285.74 359.05 293.46Q352.22 301.19 341.22 301.19Q330.23 301.19 323.54 293.54Q316.86 285.89 316.86 273.11ZM428.41 298.51V197.49Q428.41 196.00 429.90 196.00H451.74Q462.73 196.00 469.12 203.35Q475.51 210.71 475.51 223.34V272.66Q475.51 285.29 469.12 292.65Q462.73 300.00 451.74 300.00H429.90Q428.41 300.00 428.41 298.51ZM436.88 293.02H451.74Q459.02 292.87 463.25 287.45Q467.49 282.02 467.49 272.51V223.63Q467.49 213.98 463.25 208.48Q459.02 202.98 451.59 202.98H436.88Q436.29 202.98 436.29 203.58V292.42Q436.29 293.02 436.88 293.02ZM537.29 298.51V197.49Q537.29 196.00 538.78 196.00H543.68Q545.17 196.00 545.17 197.49V298.51Q545.17 300.00 543.68 300.00H538.78Q537.29 300.00 537.29 298.51ZM606.06 276.23V219.92Q606.06 208.63 612.74 201.72Q619.43 194.81 630.42 194.81Q641.42 194.81 648.25 201.72Q655.09 208.63 655.09 219.92V276.23Q655.09 287.37 648.25 294.28Q641.42 301.19 630.42 301.19Q619.58 301.19 612.82 294.28Q606.06 287.37 606.06 276.23ZM647.21 276.53V219.62Q647.21 211.75 642.53 206.77Q637.85 201.79 630.42 201.79Q623.14 201.79 618.54 206.77Q613.93 211.75 613.93 219.62V276.53Q613.93 284.40 618.54 289.30Q623.14 294.21 630.42 294.21Q637.85 294.21 642.53 289.30Q647.21 284.40 647.21 276.53Z" fill="#EDE8DC"/></svg>
-<button role="tab" id="t1" aria-controls="p1" aria-selected="true">Biblioteka</button><button role="tab" id="t2" aria-controls="p2" aria-selected="false">Aktualności</button><button role="tab" id="t3" aria-controls="p3" aria-selected="false">Ustawienia</button><small>Wersja 0.2</small></div>
-<div class="pane lib" role="tabpanel" id="p1" aria-labelledby="t1"><h3>Naczelne Dowództwo</h3><p>Thriller polityczno-wojskowy</p><div class="go"><b>Pobierz demo</b><span>Wersja robocza</span></div></div>
-<div class="pane pad" role="tabpanel" id="p2" aria-labelledby="t2" hidden><h3>Aktualności</h3><div>Powstaje strona studia<span>30.12.2026</span></div><div>Fabuła dema skończona<span>29.12.2026</span></div><div>Plan produkcji zatwierdzony<span>28.12.2026</span></div></div>
-<div class="pane pad" role="tabpanel" id="p3" aria-labelledby="t3" hidden><h3>Ustawienia</h3><div>Język<span>Polski</span></div><div>Aktualizacje gier<span>Automatyczne</span></div><div>Uruchamiaj z&nbsp;systemem<span>Nie</span></div></div>
-</div></div><p class="cap">Podgląd launchera. Możesz przełączać zakładki.</p></div></div></section>
+<div><div class="scr"><div class="tabs" role="tablist" aria-label="Widoki launchera"><button role="tab" aria-controls="w1">Sklep</button><button role="tab" aria-controls="w2">Biblioteka</button><button role="tab" aria-controls="w3">Statystyki</button></div>
+<div id="w1" role="tabpanel"><img src="img/lsklep.jpg" width="1280" height="800" alt="Sklep w Border Launcherze z demem Naczelnego Dowództwa"></div><div id="w2" role="tabpanel" hidden><img src="img/lbiblio.jpg" width="1280" height="800" alt="Biblioteka gier z przyciskiem Graj i czasem gry"></div><div id="w3" role="tabpanel" hidden><img src="img/lstaty.jpg" width="1280" height="800" alt="Strona gry ze statystykami i zaufaniem postaci"></div></div><p class="cap">Wersja 0.3, z&nbsp;przykładowymi danymi.</p></div></div></section>
 
 <style>
 .op{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px 64px;align-items:start}.op[hidden],.op [hidden]{display:none!important}
@@ -175,7 +163,7 @@ footer{background:var(--side);padding:clamp(56px,6vw,88px) var(--g) 28px}
 .end{display:flex;flex-wrap:wrap;gap:6px 32px;justify-content:space-between;align-items:center;margin-top:clamp(40px,5vw,72px);padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:15px}.end a{min-height:44px;display:flex;align-items:center}
 </style>
 <footer id="kontakt"><div class="in"><div class="ct"><h2>Kontakt</h2><p class="big">Adres e-mail i&nbsp;profile studia pojawią się tu wkrótce.</p></div>
-<div class="end"><span>© 2026 Border Studio</span><span>Ilustracje na stronie są koncepcyjne.</span><a href="#start">Wróć na górę</a></div></div></footer>
+<div class="end"><span>© 2027 Border Studio</span><span>Ilustracje na stronie są koncepcyjne.</span><a href="#start">Wróć na górę</a></div></div></footer>
 <script>
 {
 const tabs=[...document.querySelectorAll('[role=tab]')];
@@ -185,8 +173,11 @@ const links=[...document.querySelectorAll('.top nav a')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{const a=links.find(l=>l.hash==='#'+e.target.id);if(a)e.isIntersecting?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')}),{rootMargin:'-45% 0px -54% 0px'});
 links.forEach(l=>io.observe(document.querySelector(l.hash)));
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const arm=document.querySelector('.arm'),hero=document.querySelector('.hero');let t=0;
+  const lift=()=>{t=0;const p=Math.min(1,Math.max(0,scrollY/(hero.offsetHeight*.62)));arm.style.setProperty('--up-',p*p*(3-2*p))};
+  addEventListener('scroll',()=>{t||=requestAnimationFrame(lift)},{passive:true});lift();
   const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');e.target.classList.remove('wait');ro.unobserve(e.target)}}),{threshold:.12});
-  document.querySelectorAll('.two>*,.three>div,.game,.win').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('wait');el.style.transitionDelay=[...el.parentElement.children].indexOf(el)*90+'ms';ro.observe(el)}});
+  document.querySelectorAll('.two>*,.three>div,.road,.scr').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('wait');el.style.transitionDelay=[...el.parentElement.children].indexOf(el)*90+'ms';ro.observe(el)}});
 }
 }
 </script>
